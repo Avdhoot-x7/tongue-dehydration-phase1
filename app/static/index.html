@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TongueScan AI — Diabetes &amp; Dehydration Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🩺</div>
+        <div>
+          <h1>TongueScan AI</h1>
+          <p class="subtitle">Dual-Model Tongue Image Screening: Type 2 Diabetes &amp; Dehydration</p>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span id="device-pill" class="pill pill-info">Initializing Engine...</span>
+        <a href="#project-info" class="nav-link">Project Info &amp; Metrics</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: UPLOAD & DETECT (FIRST VIEW) -->
+    <section id="upload-section" class="card hero-card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Step 1 · Non-Invasive Visual Screening</span>
+          <h2>Upload a Tongue Image</h2>
+          <p class="muted">
+            Upload a clear, well-lit tongue photograph (JPG, PNG, or WEBP) to run simultaneous screening
+            across two dedicated deep learning models: <strong>Diabetes Detection</strong> and <strong>Dehydration Identification</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload tongue image">
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+          <div id="dropzone-empty" class="dropzone-empty">
+            <div class="upload-svg" aria-hidden="true">📷</div>
+            <p class="dz-title">Drag &amp; drop a tongue image here</p>
+            <p class="dz-sub">or <span class="link-accent">browse from your device</span> (max 15 MB)</p>
+          </div>
+          <div id="dropzone-preview" class="dropzone-preview hidden">
+            <img id="preview-img" src="" alt="Uploaded tongue preview" />
+            <div id="scan-overlay" class="scan-overlay hidden">
+              <div class="scan-line"></div>
+              <span>Running Dual Deep Models &amp; Grad-CAM...</span>
+            </div>
+            <button id="clear-btn" type="button" class="btn-clear" title="Clear image">✕ Clear</button>
+          </div>
+        </div>
+
+        <div class="controls-pane">
+          <div class="info-box">
+            <h3>What Our Dual Pipeline Evaluates</h3>
+            <ul>
+              <li><strong>Model 1 — Type 2 Diabetes:</strong> Tongue chromaticity, coating thickness, microvascular tone &amp; surface patterns.</li>
+              <li><strong>Model 2 — Dehydration Signs:</strong> Lingual fissuring/cracking, surface dryness cues &amp; moisture texture indicators.</li>
+              <li><strong>Explainability:</strong> Dual Grad-CAM heatmaps highlight exact tongue regions driving each model's score.</li>
+            </ul>
+          </div>
+
+          <button id="analyze-btn" type="button" class="btn-primary" disabled>
+            <span id="analyze-btn-text">Analyze Tongue Image</span>
+          </button>
+          <p id="status-msg" class="status-msg" role="status"></p>
+
+          <div class="samples-wrap">
+            <div class="samples-header">
+              <span>Or try a held-out test sample:</span>
+            </div>
+            <div id="samples-strip" class="samples-strip">
+              <span class="muted small">Loading test samples...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE DETECTION RESULTS (DIRECTLY BELOW UPLOAD) -->
+    <section id="results-section" class="results-section hidden">
+      <div class="results-header">
+        <div>
+          <span class="eyebrow">Step 2 · Screening Output</span>
+          <h2>Detection Results &amp; Explainability</h2>
+        </div>
+        <div class="latency-badge" id="latency-badge">— ms</div>
+      </div>
+
+      <div class="prediction-cards">
+        <!-- Diabetes Card -->
+        <article id="diabetes-card" class="pred-card">
+          <div class="pred-card-top">
+            <div>
+              <span class="model-tag">Model 1 · Type 2 Diabetes</span>
+              <h3 id="diab-label">—</h3>
+            </div>
+            <span id="diab-tier" class="risk-badge">—</span>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-circle">
+              <svg viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle id="diab-arc" class="gauge-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="gauge-val" id="diab-pct">0%</div>
+            </div>
+            <div class="gauge-meta">
+              <div class="meta-row"><span>Calibrated Threshold</span><strong id="diab-thresh">—</strong></div>
+              <div class="meta-row"><span>Selected Architecture</span><strong id="diab-arch">—</strong></div>
+              <p id="diab-note" class="pred-note"></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dehydration Card -->
+        <article id="dehydration-card" class="pred-card">
+          <div class="pred-card-top">
+            <div>
+              <span class="model-tag">Model 2 · Dehydration Identification</span>
+              <h3 id="dehy-label">—</h3>
+            </div>
+            <span id="dehy-tier" class="risk-badge">—</span>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-circle">
+              <svg viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle id="dehy-arc" class="gauge-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="gauge-val" id="dehy-pct">0%</div>
+            </div>
+            <div class="gauge-meta">
+              <div class="meta-row"><span>Calibrated Threshold</span><strong id="dehy-thresh">—</strong></div>
+              <div class="meta-row"><span>Selected Architecture</span><strong id="dehy-arch">—</strong></div>
+              <p id="dehy-note" class="pred-note"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Grad-CAM & Biomarkers -->
+      <div class="card explain-card">
+        <h3>Visual Explainability (Grad-CAM) &amp; Surface Biomarkers</h3>
+        <div class="explain-grid">
+          <figure class="cam-box">
+            <img id="cam-orig" src="" alt="Cropped input tongue" />
+            <figcaption>Standardized Model Input (224×224)</figcaption>
+          </figure>
+          <figure class="cam-box">
+            <img id="cam-diab" src="" alt="Diabetes Grad-CAM heatmap" />
+            <figcaption>Diabetes Model Attention Map</figcaption>
+          </figure>
+          <figure class="cam-box">
+            <img id="cam-dehy" src="" alt="Dehydration Grad-CAM heatmap" />
+            <figcaption>Dehydration Model Attention Map</figcaption>
+          </figure>
+          <div class="biomarkers-box">
+            <h4>Surface Visual Biomarkers</h4>
+            <div class="bio-metric">
+              <span>Fissure / Crack Edge Density</span>
+              <strong id="bio-fissure">—</strong>
+            </div>
+            <div class="bio-metric">
+              <span>Coating Lightness (CIELab L*)</span>
+              <strong id="bio-lightness">—</strong>
+            </div>
+            <div class="bio-metric">
+              <span>Redness Chromaticity Index</span>
+              <strong id="bio-redness">—</strong>
+            </div>
+            <div class="bio-metric">
+              <span>Texture Sharpness (Laplacian)</span>
+              <strong id="bio-sharpness">—</strong>
+            </div>
+            <ul id="bio-cues" class="bio-cues"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Medical &amp; Research Disclaimer:</strong> This AI tool provides visual screening indicators for educational and research purposes only.
+        It is <strong>not</strong> a clinical diagnostic device. Always consult a qualified healthcare professional and standard laboratory tests (HbA1c, fasting glucose, clinical hydration assessment) for diagnosis.
+      </div>
+    </section>
+
+    <!-- SECTION 3: MORE INFO ABOUT OUR PROJECT -->
+    <section id="project-info" class="project-section">
+      <div class="section-banner">
+        <span class="eyebrow">Project Documentation &amp; Validation</span>
+        <h2>More Info About Our Project</h2>
+        <p class="muted">
+          Leakage-free data curation, multi-source web dataset expansion, multi-architecture GPU benchmarking, and held-out clinical evaluation.
+        </p>
+      </div>
+
+      <div class="info-cards-grid">
+        <div class="card">
+          <h3>Methodology &amp; Leakage Prevention</h3>
+          <p class="muted">
+            The original Type 2 Diabetes dataset contained 5 geometric variations per patient and a 1-subject train/test overlap.
+            We grouped all images by canonical subject ID, moved overlapping subjects cleanly into the held-out test set, kept geometric variations strictly inside training,
+            and enforced unique canonical subjects in validation &amp; test splits plus SHA-256 &amp; perceptual-hash deduplication.
+          </p>
+          <p class="muted">
+            Every task benchmarks an interpretable handcrafted vision baseline (color/Lab/Canny fissure/Laplacian texture + Logistic Regression)
+            against three pretrained CNN/ConvNeXt/EfficientNetV2 backbones trained with 2-stage transfer learning, mixed precision, 2× Test-Time Augmentation, and validation-calibrated thresholds.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Collected Datasets (Local + Web)</h3>
+          <div id="dataset-cards" class="dataset-list">
+            <p class="muted small">Loading dataset summary...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark Tables -->
+      <div class="card table-card">
+        <h3>Model 1: Type 2 Diabetes Detection — Held-Out Test Benchmarks</h3>
+        <div class="table-scroll">
+          <table id="diabetes-table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Threshold</th>
+                <th>Accuracy (95% CI)</th>
+                <th>Macro-F1 (95% CI)</th>
+                <th>ROC-AUC (95% CI)</th>
+                <th>PR-AUC</th>
+                <th>Sensitivity</th>
+                <th>Specificity</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="diabetes-slices" class="slice-strip"></div>
+      </div>
+
+      <div class="card table-card">
+        <h3>Model 2: Dehydration Identification — Held-Out Test Benchmarks</h3>
+        <div class="table-scroll">
+          <table id="dehydration-table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Threshold</th>
+                <th>Accuracy (95% CI)</th>
+                <th>Macro-F1 (95% CI)</th>
+                <th>ROC-AUC (95% CI)</th>
+                <th>PR-AUC</th>
+                <th>Sensitivity</th>
+                <th>Specificity</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="dehydration-slices" class="slice-strip"></div>
+      </div>
+
+      <!-- Plots Gallery -->
+      <div class="card">
+        <h3>Evaluation Visualizations</h3>
+        <p class="muted small">Generated automatically from untouched held-out test sets.</p>
+        <div id="plots-gallery" class="plots-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>TongueScan AI · Dual Diabetes &amp; Dehydration Screening System · Built with PyTorch, timm &amp; FastAPI</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

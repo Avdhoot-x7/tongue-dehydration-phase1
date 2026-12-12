@@ -1,0 +1,74 @@
+[
+  {
+    "id": "diabetes_pos_1",
+    "filename": "diabetes_pos_1.jpg",
+    "url": "/static/samples/diabetes_pos_1.jpg",
+    "task_origin": "diabetes",
+    "ground_truth_label": "diabetes",
+    "source": "mendeley_t2dm",
+    "title": "Diabetes Positive (Test Set) (mendeley_t2dm)"
+  },
+  {
+    "id": "diabetes_pos_2",
+    "filename": "diabetes_pos_2.jpg",
+    "url": "/static/samples/diabetes_pos_2.jpg",
+    "task_origin": "diabetes",
+    "ground_truth_label": "diabetes",
+    "source": "puddingpotato_web",
+    "title": "Diabetes Positive (Test Set) (puddingpotato_web)"
+  },
+  {
+    "id": "diabetes_neg_1",
+    "filename": "diabetes_neg_1.jpg",
+    "url": "/static/samples/diabetes_neg_1.jpg",
+    "task_origin": "diabetes",
+    "ground_truth_label": "nondiabetes",
+    "source": "mendeley_t2dm",
+    "title": "Non-Diabetes Control (Test Set) (mendeley_t2dm)"
+  },
+  {
+    "id": "diabetes_neg_2",
+    "filename": "diabetes_neg_2.jpg",
+    "url": "/static/samples/diabetes_neg_2.jpg",
+    "task_origin": "diabetes",
+    "ground_truth_label": "nondiabetes",
+    "source": "puddingpotato_web",
+    "title": "Non-Diabetes Control (Test Set) (puddingpotato_web)"
+  },
+  {
+    "id": "dehydration_pos_1",
+    "filename": "dehydration_pos_1.jpg",
+    "url": "/static/samples/dehydration_pos_1.jpg",
+    "task_origin": "dehydration",
+    "ground_truth_label": "dehydrated",
+    "source": "hf_tongue384",
+    "title": "Dehydrated / Cracked Tongue (Test Set) (hf_tongue384)"
+  },
+  {
+    "id": "dehydration_pos_2",
+    "filename": "dehydration_pos_2.jpg",
+    "url": "/static/samples/dehydration_pos_2.jpg",
+    "task_origin": "dehydration",
+    "ground_truth_label": "dehydrated",
+    "source": "hf_tongue384",
+    "title": "Dehydrated / Cracked Tongue (Test Set) (hf_tongue384)"
+  },
+  {
+    "id": "dehydration_neg_1",
+    "filename": "dehydration_neg_1.jpg",
+    "url": "/static/samples/dehydration_neg_1.jpg",
+    "task_origin": "dehydration",
+    "ground_truth_label": "hydrated",
+    "source": "hf_tongue384",
+    "title": "Hydrated / Smooth Tongue (Test Set) (hf_tongue384)"
+  },
+  {
+    "id": "dehydration_neg_2",
+    "filename": "dehydration_neg_2.jpg",
+    "url": "/static/samples/dehydration_neg_2.jpg",
+    "task_origin": "dehydration",
+    "ground_truth_label": "hydrated",
+    "source": "hf_tongue384",
+    "title": "Hydrated / Smooth Tongue (Test Set) (hf_tongue384)"
+  }
+]

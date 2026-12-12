@@ -1,0 +1,677 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "img_size": 224,
+  "tta": "2x (original + horizontal flip)",
+  "diabetes": {
+    "task": "diabetes",
+    "class_names": [
+      "Non-Diabetes",
+      "Diabetes"
+    ],
+    "selected_model": "ConvNeXt-Tiny",
+    "is_ensemble": false,
+    "selected_threshold": 0.2,
+    "selected_val_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "positive_f1": 1.0,
+      "macro_f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier": 0.007078143768012524,
+      "tp": 47,
+      "fp": 0,
+      "tn": 52,
+      "fn": 0,
+      "n": 99
+    },
+    "selected_test_metrics": {
+      "accuracy": 0.987012987012987,
+      "precision": 0.9782608695652174,
+      "sensitivity": 1.0,
+      "specificity": 0.96875,
+      "positive_f1": 0.989010989010989,
+      "macro_f1": 0.9865689865689866,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier": 0.0022700128611177206,
+      "tp": 45,
+      "fp": 1,
+      "tn": 31,
+      "fn": 0,
+      "n": 77,
+      "accuracy_ci95": {
+        "low": 0.961038961038961,
+        "high": 1.0
+      },
+      "macro_f1_ci95": {
+        "low": 0.9560020513059593,
+        "high": 1.0
+      },
+      "roc_auc_ci95": {
+        "low": 0.9999999999999999,
+        "high": 1.0
+      }
+    },
+    "ensemble_candidate": {
+      "name": "ConvNeXt-Tiny + DenseNet-121",
+      "threshold": 0.32,
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "positive_f1": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.009247987531125546,
+        "tp": 47,
+        "fp": 0,
+        "tn": 52,
+        "fn": 0,
+        "n": 99
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "positive_f1": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0036996116396039724,
+        "tp": 45,
+        "fp": 0,
+        "tn": 32,
+        "fn": 0,
+        "n": 77,
+        "accuracy_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "macro_f1_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "roc_auc_ci95": {
+          "low": 0.9999999999999999,
+          "high": 1.0
+        }
+      }
+    },
+    "models": [
+      {
+        "arch": "handcrafted_logreg",
+        "display_name": "Handcrafted Features + LogReg",
+        "threshold": 0.74,
+        "val_metrics": {
+          "accuracy": 0.8383838383838383,
+          "precision": 1.0,
+          "sensitivity": 0.6595744680851063,
+          "specificity": 1.0,
+          "positive_f1": 0.7948717948717948,
+          "macro_f1": 0.8307692307692307,
+          "roc_auc": 0.910392798690671,
+          "pr_auc": 0.9191510310846265,
+          "brier": 0.1242322325706482,
+          "tp": 31,
+          "fp": 0,
+          "tn": 52,
+          "fn": 16,
+          "n": 99
+        },
+        "test_metrics": {
+          "accuracy": 0.6233766233766234,
+          "precision": 1.0,
+          "sensitivity": 0.35555555555555557,
+          "specificity": 1.0,
+          "positive_f1": 0.5245901639344263,
+          "macro_f1": 0.6063811034725894,
+          "roc_auc": 0.9083333333333333,
+          "pr_auc": 0.9427652884456083,
+          "brier": 0.2795466482639313,
+          "tp": 16,
+          "fp": 0,
+          "tn": 32,
+          "fn": 29,
+          "n": 77,
+          "accuracy_ci95": {
+            "low": 0.5194805194805194,
+            "high": 0.7272727272727273
+          },
+          "macro_f1_ci95": {
+            "low": 0.4869525033314297,
+            "high": 0.713861005489295
+          },
+          "roc_auc_ci95": {
+            "low": 0.8370294784580499,
+            "high": 0.9615384615384616
+          }
+        },
+        "train_seconds": 36.52
+      },
+      {
+        "arch": "densenet121",
+        "display_name": "DenseNet-121",
+        "threshold": 0.45,
+        "val_metrics": {
+          "accuracy": 0.98989898989899,
+          "precision": 1.0,
+          "sensitivity": 0.9787234042553191,
+          "specificity": 1.0,
+          "positive_f1": 0.989247311827957,
+          "macro_f1": 0.9898617511520738,
+          "roc_auc": 0.998772504091653,
+          "pr_auc": 0.9987234042553192,
+          "brier": 0.01698516309261322,
+          "tp": 46,
+          "fp": 0,
+          "tn": 52,
+          "fn": 1,
+          "n": 99
+        },
+        "test_metrics": {
+          "accuracy": 0.987012987012987,
+          "precision": 1.0,
+          "sensitivity": 0.9777777777777777,
+          "specificity": 1.0,
+          "positive_f1": 0.9887640449438202,
+          "macro_f1": 0.9866897147796024,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.00849662534892559,
+          "tp": 44,
+          "fp": 0,
+          "tn": 32,
+          "fn": 1,
+          "n": 77,
+          "accuracy_ci95": {
+            "low": 0.961038961038961,
+            "high": 1.0
+          },
+          "macro_f1_ci95": {
+            "low": 0.958772634889688,
+            "high": 1.0
+          },
+          "roc_auc_ci95": {
+            "low": 0.9999999999999999,
+            "high": 1.0
+          }
+        },
+        "train_seconds": 353.66
+      },
+      {
+        "arch": "convnext_tiny.fb_in22k_ft_in1k",
+        "display_name": "ConvNeXt-Tiny",
+        "threshold": 0.2,
+        "val_metrics": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "positive_f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.007078143768012524,
+          "tp": 47,
+          "fp": 0,
+          "tn": 52,
+          "fn": 0,
+          "n": 99
+        },
+        "test_metrics": {
+          "accuracy": 0.987012987012987,
+          "precision": 0.9782608695652174,
+          "sensitivity": 1.0,
+          "specificity": 0.96875,
+          "positive_f1": 0.989010989010989,
+          "macro_f1": 0.9865689865689866,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0022700128611177206,
+          "tp": 45,
+          "fp": 1,
+          "tn": 31,
+          "fn": 0,
+          "n": 77,
+          "accuracy_ci95": {
+            "low": 0.961038961038961,
+            "high": 1.0
+          },
+          "macro_f1_ci95": {
+            "low": 0.9560020513059593,
+            "high": 1.0
+          },
+          "roc_auc_ci95": {
+            "low": 0.9999999999999999,
+            "high": 1.0
+          }
+        },
+        "train_seconds": 289.16
+      },
+      {
+        "arch": "tf_efficientnetv2_s.in21k_ft_in1k",
+        "display_name": "EfficientNetV2-S",
+        "threshold": 0.51,
+        "val_metrics": {
+          "accuracy": 0.9797979797979798,
+          "precision": 1.0,
+          "sensitivity": 0.9574468085106383,
+          "specificity": 1.0,
+          "positive_f1": 0.9782608695652174,
+          "macro_f1": 0.9796964725184578,
+          "roc_auc": 0.9930441898527005,
+          "pr_auc": 0.9935866160384097,
+          "brier": 0.026333337649703026,
+          "tp": 45,
+          "fp": 0,
+          "tn": 52,
+          "fn": 2,
+          "n": 99
+        },
+        "test_metrics": {
+          "accuracy": 0.974025974025974,
+          "precision": 1.0,
+          "sensitivity": 0.9555555555555556,
+          "specificity": 1.0,
+          "positive_f1": 0.9772727272727273,
+          "macro_f1": 0.9734848484848485,
+          "roc_auc": 0.9972222222222222,
+          "pr_auc": 0.9981859410430841,
+          "brier": 0.017283141613006592,
+          "tp": 43,
+          "fp": 0,
+          "tn": 32,
+          "fn": 2,
+          "n": 77,
+          "accuracy_ci95": {
+            "low": 0.935064935064935,
+            "high": 1.0
+          },
+          "macro_f1_ci95": {
+            "low": 0.929262548896399,
+            "high": 1.0
+          },
+          "roc_auc_ci95": {
+            "low": 0.9885015582587715,
+            "high": 1.0
+          }
+        },
+        "train_seconds": 398.25
+      }
+    ],
+    "slice_analysis": {
+      "mendeley_t2dm": {
+        "accuracy": 0.9787234042553191,
+        "precision": 0.96,
+        "sensitivity": 1.0,
+        "specificity": 0.9565217391304348,
+        "positive_f1": 0.9795918367346939,
+        "macro_f1": 0.9786848072562357,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9999999999999998,
+        "brier": 0.0032015698961913586,
+        "tp": 24,
+        "fp": 1,
+        "tn": 22,
+        "fn": 0,
+        "n": 47,
+        "class_counts": {
+          "diabetes": 24,
+          "nondiabetes": 23
+        }
+      },
+      "puddingpotato_web": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "positive_f1": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0000000000000002,
+        "brier": 0.0008105735760182142,
+        "tp": 21,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "n": 30,
+        "class_counts": {
+          "diabetes": 21,
+          "nondiabetes": 9
+        }
+      }
+    }
+  },
+  "dehydration": {
+    "task": "dehydration",
+    "class_names": [
+      "Hydrated",
+      "Dehydrated"
+    ],
+    "selected_model": "ConvNeXt-Tiny",
+    "is_ensemble": false,
+    "selected_threshold": 0.78,
+    "selected_val_metrics": {
+      "accuracy": 0.9417989417989417,
+      "precision": 0.9710144927536232,
+      "sensitivity": 0.881578947368421,
+      "specificity": 0.9823008849557522,
+      "positive_f1": 0.9241379310344827,
+      "macro_f1": 0.9384638153026491,
+      "roc_auc": 0.9746157428970657,
+      "pr_auc": 0.9719472871418193,
+      "brier": 0.05730900540947914,
+      "tp": 67,
+      "fp": 2,
+      "tn": 111,
+      "fn": 9,
+      "n": 189
+    },
+    "selected_test_metrics": {
+      "accuracy": 0.9157894736842105,
+      "precision": 0.9736842105263158,
+      "sensitivity": 0.8409090909090909,
+      "specificity": 0.9803921568627451,
+      "positive_f1": 0.9024390243902439,
+      "macro_f1": 0.9141824751580849,
+      "roc_auc": 0.9844028520499108,
+      "pr_auc": 0.9835283840548394,
+      "brier": 0.04962792247533798,
+      "tp": 37,
+      "fp": 1,
+      "tn": 50,
+      "fn": 7,
+      "n": 95,
+      "accuracy_ci95": {
+        "low": 0.8526315789473684,
+        "high": 0.968421052631579
+      },
+      "macro_f1_ci95": {
+        "low": 0.8522222222222222,
+        "high": 0.9679090192545885
+      },
+      "roc_auc_ci95": {
+        "low": 0.9608888888888889,
+        "high": 0.9991134751773049
+      }
+    },
+    "ensemble_candidate": {
+      "name": "ConvNeXt-Tiny + DenseNet-121",
+      "threshold": 0.34,
+      "val_metrics": {
+        "accuracy": 0.9365079365079365,
+        "precision": 0.9210526315789473,
+        "sensitivity": 0.9210526315789473,
+        "specificity": 0.9469026548672567,
+        "positive_f1": 0.9210526315789473,
+        "macro_f1": 0.933977643223102,
+        "roc_auc": 0.9760130414531906,
+        "pr_auc": 0.9683946503999032,
+        "brier": 0.05912540480494499,
+        "tp": 70,
+        "fp": 6,
+        "tn": 107,
+        "fn": 6,
+        "n": 189
+      },
+      "test_metrics": {
+        "accuracy": 0.9578947368421052,
+        "precision": 0.9347826086956522,
+        "sensitivity": 0.9772727272727273,
+        "specificity": 0.9411764705882353,
+        "positive_f1": 0.9555555555555556,
+        "macro_f1": 0.9577777777777778,
+        "roc_auc": 0.9866310160427808,
+        "pr_auc": 0.98258679915984,
+        "brier": 0.04224530607461929,
+        "tp": 43,
+        "fp": 3,
+        "tn": 48,
+        "fn": 1,
+        "n": 95,
+        "accuracy_ci95": {
+          "low": 0.9157894736842105,
+          "high": 0.9894736842105263
+        },
+        "macro_f1_ci95": {
+          "low": 0.9129855889724312,
+          "high": 0.9894549894549896
+        },
+        "roc_auc_ci95": {
+          "low": 0.9636500591016548,
+          "high": 0.9995555555555555
+        }
+      }
+    },
+    "models": [
+      {
+        "arch": "handcrafted_logreg",
+        "display_name": "Handcrafted Features + LogReg",
+        "threshold": 0.5,
+        "val_metrics": {
+          "accuracy": 0.6402116402116402,
+          "precision": 0.5444444444444444,
+          "sensitivity": 0.6447368421052632,
+          "specificity": 0.6371681415929203,
+          "positive_f1": 0.5903614457831325,
+          "macro_f1": 0.6348033644010003,
+          "roc_auc": 0.663716814159292,
+          "pr_auc": 0.5364517927737009,
+          "brier": 0.23045866191387177,
+          "tp": 49,
+          "fp": 41,
+          "tn": 72,
+          "fn": 27,
+          "n": 189
+        },
+        "test_metrics": {
+          "accuracy": 0.6631578947368421,
+          "precision": 0.6428571428571429,
+          "sensitivity": 0.6136363636363636,
+          "specificity": 0.7058823529411765,
+          "positive_f1": 0.627906976744186,
+          "macro_f1": 0.6601073345259392,
+          "roc_auc": 0.6675579322638145,
+          "pr_auc": 0.5704833799664981,
+          "brier": 0.2256944626569748,
+          "tp": 27,
+          "fp": 15,
+          "tn": 36,
+          "fn": 17,
+          "n": 95,
+          "accuracy_ci95": {
+            "low": 0.5684210526315789,
+            "high": 0.7476315789473682
+          },
+          "macro_f1_ci95": {
+            "low": 0.5653386898783618,
+            "high": 0.7474699174986684
+          },
+          "roc_auc_ci95": {
+            "low": 0.5545337685364281,
+            "high": 0.775396581908317
+          }
+        },
+        "train_seconds": 23.32
+      },
+      {
+        "arch": "densenet121",
+        "display_name": "DenseNet-121",
+        "threshold": 0.43,
+        "val_metrics": {
+          "accuracy": 0.91005291005291,
+          "precision": 0.9154929577464789,
+          "sensitivity": 0.8552631578947368,
+          "specificity": 0.9469026548672567,
+          "positive_f1": 0.8843537414965986,
+          "macro_f1": 0.9053803339517625,
+          "roc_auc": 0.9644853283651607,
+          "pr_auc": 0.9550411281398219,
+          "brier": 0.07328759878873825,
+          "tp": 65,
+          "fp": 6,
+          "tn": 107,
+          "fn": 11,
+          "n": 189
+        },
+        "test_metrics": {
+          "accuracy": 0.9473684210526315,
+          "precision": 0.9333333333333333,
+          "sensitivity": 0.9545454545454546,
+          "specificity": 0.9411764705882353,
+          "positive_f1": 0.9438202247191011,
+          "macro_f1": 0.9471576371120258,
+          "roc_auc": 0.9835115864527629,
+          "pr_auc": 0.975662631510593,
+          "brier": 0.04337756335735321,
+          "tp": 42,
+          "fp": 3,
+          "tn": 48,
+          "fn": 2,
+          "n": 95,
+          "accuracy_ci95": {
+            "low": 0.8947368421052632,
+            "high": 0.9894736842105263
+          },
+          "macro_f1_ci95": {
+            "low": 0.8946270827171449,
+            "high": 0.9891663815714449
+          },
+          "roc_auc_ci95": {
+            "low": 0.9545454545454546,
+            "high": 0.9995483288166215
+          }
+        },
+        "train_seconds": 403.06
+      },
+      {
+        "arch": "convnext_tiny.fb_in22k_ft_in1k",
+        "display_name": "ConvNeXt-Tiny",
+        "threshold": 0.78,
+        "val_metrics": {
+          "accuracy": 0.9417989417989417,
+          "precision": 0.9710144927536232,
+          "sensitivity": 0.881578947368421,
+          "specificity": 0.9823008849557522,
+          "positive_f1": 0.9241379310344827,
+          "macro_f1": 0.9384638153026491,
+          "roc_auc": 0.9746157428970657,
+          "pr_auc": 0.9719472871418193,
+          "brier": 0.05730900540947914,
+          "tp": 67,
+          "fp": 2,
+          "tn": 111,
+          "fn": 9,
+          "n": 189
+        },
+        "test_metrics": {
+          "accuracy": 0.9157894736842105,
+          "precision": 0.9736842105263158,
+          "sensitivity": 0.8409090909090909,
+          "specificity": 0.9803921568627451,
+          "positive_f1": 0.9024390243902439,
+          "macro_f1": 0.9141824751580849,
+          "roc_auc": 0.9844028520499108,
+          "pr_auc": 0.9835283840548394,
+          "brier": 0.04962792247533798,
+          "tp": 37,
+          "fp": 1,
+          "tn": 50,
+          "fn": 7,
+          "n": 95,
+          "accuracy_ci95": {
+            "low": 0.8526315789473684,
+            "high": 0.968421052631579
+          },
+          "macro_f1_ci95": {
+            "low": 0.8522222222222222,
+            "high": 0.9679090192545885
+          },
+          "roc_auc_ci95": {
+            "low": 0.9608888888888889,
+            "high": 0.9991134751773049
+          }
+        },
+        "train_seconds": 191.23
+      },
+      {
+        "arch": "tf_efficientnetv2_s.in21k_ft_in1k",
+        "display_name": "EfficientNetV2-S",
+        "threshold": 0.3,
+        "val_metrics": {
+          "accuracy": 0.8994708994708994,
+          "precision": 0.8433734939759037,
+          "sensitivity": 0.9210526315789473,
+          "specificity": 0.8849557522123894,
+          "positive_f1": 0.8805031446540881,
+          "macro_f1": 0.8968725768932541,
+          "roc_auc": 0.9346762925011645,
+          "pr_auc": 0.9148806792495883,
+          "brier": 0.08861035108566284,
+          "tp": 70,
+          "fp": 13,
+          "tn": 100,
+          "fn": 6,
+          "n": 189
+        },
+        "test_metrics": {
+          "accuracy": 0.9578947368421052,
+          "precision": 0.9347826086956522,
+          "sensitivity": 0.9772727272727273,
+          "specificity": 0.9411764705882353,
+          "positive_f1": 0.9555555555555556,
+          "macro_f1": 0.9577777777777778,
+          "roc_auc": 0.9741532976827094,
+          "pr_auc": 0.9645905017025362,
+          "brier": 0.062041547149419785,
+          "tp": 43,
+          "fp": 3,
+          "tn": 48,
+          "fn": 1,
+          "n": 95,
+          "accuracy_ci95": {
+            "low": 0.9157894736842105,
+            "high": 0.9894736842105263
+          },
+          "macro_f1_ci95": {
+            "low": 0.9153297682709447,
+            "high": 0.9894690167387208
+          },
+          "roc_auc_ci95": {
+            "low": 0.9399981933152666,
+            "high": 0.9981368778782571
+          }
+        },
+        "train_seconds": 246.48
+      }
+    ],
+    "slice_analysis": {
+      "hf_tongue384": {
+        "accuracy": 0.9157894736842105,
+        "precision": 0.9736842105263158,
+        "sensitivity": 0.8409090909090909,
+        "specificity": 0.9803921568627451,
+        "positive_f1": 0.9024390243902439,
+        "macro_f1": 0.9141824751580849,
+        "roc_auc": 0.9844028520499108,
+        "pr_auc": 0.9835283840548394,
+        "brier": 0.04962792247533798,
+        "tp": 37,
+        "fp": 1,
+        "tn": 50,
+        "fn": 7,
+        "n": 95,
+        "class_counts": {
+          "hydrated": 51,
+          "dehydrated": 44
+        }
+      }
+    }
+  }
+}

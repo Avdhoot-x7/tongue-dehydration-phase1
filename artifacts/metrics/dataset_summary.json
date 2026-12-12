@@ -1,0 +1,167 @@
+{
+  "diabetes": {
+    "total_images": 1766,
+    "unique_groups": 490,
+    "by_split": {
+      "train": {
+        "total": 1590,
+        "unique_groups": 314,
+        "classes": {
+          "diabetes": 856,
+          "nondiabetes": 734
+        },
+        "sources": {
+          "mendeley_t2dm": 1530,
+          "puddingpotato_web": 60
+        }
+      },
+      "val": {
+        "total": 99,
+        "unique_groups": 99,
+        "classes": {
+          "nondiabetes": 52,
+          "diabetes": 47
+        },
+        "sources": {
+          "mendeley_t2dm": 74,
+          "puddingpotato_web": 25
+        }
+      },
+      "test": {
+        "total": 77,
+        "unique_groups": 77,
+        "classes": {
+          "diabetes": 45,
+          "nondiabetes": 32
+        },
+        "sources": {
+          "mendeley_t2dm": 47,
+          "puddingpotato_web": 30
+        }
+      }
+    },
+    "by_source": {
+      "mendeley_t2dm": {
+        "total": 1651,
+        "unique_groups": 375,
+        "classes": {
+          "diabetes": 876,
+          "nondiabetes": 775
+        }
+      },
+      "puddingpotato_web": {
+        "total": 115,
+        "unique_groups": 115,
+        "classes": {
+          "diabetes": 72,
+          "nondiabetes": 43
+        }
+      }
+    },
+    "dropped": {},
+    "deduplication": {
+      "exact_sha_dups": 0,
+      "near_ahash_dups": 325
+    },
+    "zero_group_overlap_verified": true
+  },
+  "dehydration": {
+    "total_images": 888,
+    "unique_groups": 888,
+    "by_split": {
+      "train": {
+        "total": 604,
+        "unique_groups": 604,
+        "classes": {
+          "hydrated": 373,
+          "dehydrated": 231
+        },
+        "sources": {
+          "hf_tongue384": 604
+        }
+      },
+      "val": {
+        "total": 189,
+        "unique_groups": 189,
+        "classes": {
+          "hydrated": 113,
+          "dehydrated": 76
+        },
+        "sources": {
+          "hf_tongue384": 189
+        }
+      },
+      "test": {
+        "total": 95,
+        "unique_groups": 95,
+        "classes": {
+          "hydrated": 51,
+          "dehydrated": 44
+        },
+        "sources": {
+          "hf_tongue384": 95
+        }
+      }
+    },
+    "by_source": {
+      "hf_tongue384": {
+        "total": 888,
+        "unique_groups": 888,
+        "classes": {
+          "hydrated": 537,
+          "dehydrated": 351
+        }
+      }
+    },
+    "dropped": {},
+    "deduplication": {
+      "exact_sha_dups": 0,
+      "near_ahash_dups": 178
+    },
+    "zero_group_overlap_verified": true
+  },
+  "web_sources": {
+    "mendeley_t2dm": {
+      "name": "Type 2 Diabetes Mellitus Tongue Dataset (Local Archive)",
+      "role": "Diabetes vs Non-Diabetes primary clinical corpus (fixed tr/te overlap; canonical-only val/test)"
+    },
+    "puddingpotato_web": {
+      "name": "GitHub PuddingPotato/tongue-classification",
+      "url": "https://github.com/PuddingPotato/tongue-classification",
+      "role": "Additional web Diabetes & Normal healthy control tongue images"
+    },
+    "hf_tongue384": {
+      "name": "Hugging Face e1010101/tongue-images-384",
+      "url": "https://huggingface.co/datasets/e1010101/tongue-images-384",
+      "role": "Pathological tongue images labeled for lingual fissuring/cracks (dehydration dryness indicator vs hydrated smooth tongue)",
+      "raw_split_counts": {
+        "train": {
+          "dehydrated": 306,
+          "hydrated": 440
+        },
+        "val": {
+          "dehydrated": 87,
+          "hydrated": 127
+        },
+        "test": {
+          "dehydrated": 52,
+          "hydrated": 54
+        }
+      }
+    },
+    "fdu_tc": {
+      "name": "GitHub pengjianqiang/FDU-TC (Tongue Crack Image Dataset)",
+      "url": "https://github.com/pengjianqiang/FDU-TC",
+      "role": "Inspected, skipped (upstream dataset.zip is encrypted/unavailable per author terms)"
+    },
+    "sharumathi_check": {
+      "status": "inspected",
+      "reason": "Found 0 image files inside repository",
+      "added": 0,
+      "raw_images_found": 0,
+      "zips_found": [
+        "Diabetes diction using  tongue images.zip"
+      ]
+    }
+  }
+}

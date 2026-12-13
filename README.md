@@ -2,18 +2,31 @@
 
 Non-invasive tongue image screening prototype combining **lingual fissure/dehydration analysis** and **Type 2 Diabetes Mellitus screening**.
 
-## Phase 1 Static Presentation UI (`docs/`)
-The `docs/` directory contains a **100% static, zero-backend** client-side web UI designed for GitHub Pages and half-done milestone presentations:
-- **Module 1 — Dehydration / Fissure Identification (Active):** Runs real in-browser HTML5 Canvas image processing (224×224 ROI standardization, 3×3 Sobel fissure edge extraction, Laplacian roughness variance, thermal fissure attention overlay, and calibrated dehydration level estimation).
-- **Module 2 — Type 2 Diabetes Detection (Under Development):** Marked as Phase 2 pending integration.
+## Live Static Stage I Prototype (GitHub Pages)
+- **Public Link:** https://avdhoot-x7.github.io/tongue-dehydration-phase1/
+- Runs 100% in the browser (`docs/`) with zero backend required, automated non-tongue input validation, Dehydration screening, local screening history, and Diabetes marked under development.
 
-### Publishing on GitHub Pages
-1. Push this repository to GitHub (`main` branch).
-2. In your GitHub repository go to **Settings → Pages → Build and deployment**.
-3. Set **Source** to `Deploy from a branch`, **Branch** to `main`, and **Folder** to `/docs`, then click **Save**.
-4. GitHub Pages will publish the live interactive URL at `https://<username>.github.io/<repo-name>/`.
+## Run on Any Windows PC (One-Click `.bat` Launchers)
 
-## Full Offline Training & Dual-Model Pipeline (`scripts/` & `app/`)
-- [scripts/prepare_datasets.py](scripts/prepare_datasets.py): Leakage-free subject-grouped dataset curation (Mendeley T2DM + `PuddingPotato/tongue-classification` + Hugging Face `e1010101/tongue-images-384`).
-- [scripts/train_models.py](scripts/train_models.py): Multi-backbone transfer learning benchmarks (Handcrafted LogReg baseline, DenseNet-121, ConvNeXt-Tiny, EfficientNetV2-S) with 2× TTA and validation threshold calibration.
-- [app/main.py](app/main.py) & [app/inference.py](app/inference.py): Local FastAPI + PyTorch Grad-CAM dual-model inference server.
+Clone the repository on any Windows computer:
+```powershell
+git clone https://github.com/Avdhoot-x7/tongue-dehydration-phase1.git
+cd tongue-dehydration-phase1
+```
+
+### Option 1: Full Dual-Model AI Web App (`run_project.bat`)
+Double-click **`run_project.bat`** (or run `run_project.bat` in terminal). On a fresh PC it automatically:
+1. Creates `.venv` and installs PyTorch (CUDA if an NVIDIA GPU is present, otherwise CPU) + `requirements-app.txt`.
+2. Downloads the pretrained model checkpoints (`diabetes_best.pt` & `dehydration_best.pt`) from GitHub Release `v1.0.0` if missing.
+3. Launches the FastAPI + Grad-CAM web application at `http://127.0.0.1:8000` and opens your browser.
+
+### Option 2: Stage I Static Workspace UI (`run_phase1_static.bat`)
+Double-click **`run_phase1_static.bat`** to serve `docs/` locally at `http://127.0.0.1:8080` (falls back to opening `docs/index.html` directly if Python is not installed).
+
+## Repository Structure
+- `docs/` — Static Stage I client-side research workspace UI (GitHub Pages source)
+- `app/` — Full FastAPI + PyTorch Grad-CAM dual-model web application
+- `scripts/prepare_datasets.py` — Leakage-free subject-grouped dataset curation script
+- `scripts/train_models.py` — Multi-backbone GPU training and evaluation pipeline
+- `scripts/build_presentation.py` — Generates `TongueScan_AI_Presentation.pptx`
+- `run_project.bat` / `run_phase1_static.bat` — Portable Windows one-click launchers

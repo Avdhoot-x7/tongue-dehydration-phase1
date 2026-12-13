@@ -1,4 +1,20 @@
 (() => {
+  const VIEW_TITLES = {
+    overview: "Overview",
+    screening: "Image screening",
+    history: "Screening history",
+    methodology: "Research methodology",
+    about: "About us",
+  };
+
+  const STORAGE_KEY = "tonguescan_local_history_v1";
+  const IMG_SIZE = 224;
+
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  const menuToggle = document.getElementById("menu-toggle");
+  const breadcrumbCurrent = document.getElementById("breadcrumb-current");
+
   const dropzone = document.getElementById("dropzone");
   const fileInput = document.getElementById("file-input");
   const dzEmpty = document.getElementById("dropzone-empty");
@@ -7,16 +23,132 @@
   const clearBtn = document.getElementById("clear-btn");
   const analyzeBtn = document.getElementById("analyze-btn");
   const errorBox = document.getElementById("error-box");
-  const resultsSection = document.getElementById("results-section");
+  const resultsWrap = document.getElementById("screening-results");
+  const historyTbody = document.getElementById("history-tbody");
+  const clearHistoryBtn = document.getElementById("clear-history-btn");
 
-  const canvasOrig = document.getElementById("canvas-orig");
-  const canvasEdges = document.getElementById("canvas-edges");
-  const canvasHeatmap = document.getElementById("canvas-heatmap");
+  const offscreenCanvas = document.createElement("canvas");
+  offscreenCanvas.width = IMG_SIZE;
+  offscreenCanvas.height = IMG_SIZE;
 
-  const IMG_SIZE = 224;
-  let activeImageSourceUrl = null;
+  let activeUrl = null;
+  let activeName = "uploaded_tongue.jpg";
   let isObjectUrl = false;
 
+  // -----------------------------
+  // Navigation
+  // -----------------------------
+  function switchView(viewName) {
+    if (!VIEW_TITLES[viewName]) return;
+    document.querySelectorAll(".view-section").forEach((sec) => {
+      sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+    });
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+    });
+    breadcrumbCurrent.textContent = VIEW_TITLES[viewName];
+    document.title = `${VIEW_TITLES[viewName]} | TongueScan AI Research Platform`;
+    closeMobileSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeMobileSidebar() {
+    sidebar.classList.remove("open");
+    backdrop.classList.add("hidden");
+  }
+
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.add("open");
+    backdrop.classList.remove("hidden");
+  });
+
+  backdrop.addEventListener("click", closeMobileSidebar);
+
+  document.querySelectorAll("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+  });
+
+  document.querySelectorAll("[data-goto]").forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.getAttribute("data-goto")));
+  });
+
+  // -----------------------------
+  // History & Overview Counters
+  // -----------------------------
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHistory(items) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 50)));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function renderDashboardAndHistory() {
+    const items = loadHistory();
+    const total = items.length;
+    const passed = items.filter((it) => it.passed).length;
+
+    document.getElementById("kpi-total-checks").textContent = String(total);
+    document.getElementById("kpi-passed-checks").textContent = String(passed);
+
+    if (!items.length) {
+      historyTbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="empty-cell">No image checks recorded yet. Open <strong>Image screening</strong> to test a tongue photograph.</td>
+        </tr>`;
+      return;
+    }
+
+    historyTbody.innerHTML = "";
+    items.forEach((it) => {
+      const tr = document.createElement("tr");
+      const gateTag = it.passed
+        ? '<span class="chip chip-mint">Passed</span>'
+        : '<span class="chip chip-red">Rejected</span>';
+      tr.innerHTML = `
+        <td>${it.time}</td>
+        <td><strong>${escapeHtml(it.name)}</strong></td>
+        <td>${gateTag}</td>
+        <td>${escapeHtml(it.dims)}</td>
+        <td>${escapeHtml(it.dehydrationSummary)}</td>
+        <td><span class="chip chip-amber">Pending</span></td>
+      `;
+      historyTbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function recordHistoryEntry(entry) {
+    const items = loadHistory();
+    items.unshift(entry);
+    saveHistory(items);
+    renderDashboardAndHistory();
+  }
+
+  clearHistoryBtn.addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    renderDashboardAndHistory();
+  });
+
+  // -----------------------------
+  // Upload & Sample Handling
+  // -----------------------------
   function showError(msg) {
     errorBox.textContent = msg;
     errorBox.classList.remove("hidden");
@@ -27,11 +159,12 @@
     errorBox.classList.add("hidden");
   }
 
-  function setPreviewFromUrl(url, revokeOld) {
-    if (isObjectUrl && activeImageSourceUrl) {
-      URL.revokeObjectURL(activeImageSourceUrl);
+  function setPreview(url, name, revokeOld) {
+    if (isObjectUrl && activeUrl) {
+      URL.revokeObjectURL(activeUrl);
     }
-    activeImageSourceUrl = url;
+    activeUrl = url;
+    activeName = name;
     isObjectUrl = revokeOld;
     previewImg.src = url;
     dzEmpty.classList.add("hidden");
@@ -42,10 +175,10 @@
 
   function clearSelection(e) {
     if (e) e.stopPropagation();
-    if (isObjectUrl && activeImageSourceUrl) {
-      URL.revokeObjectURL(activeImageSourceUrl);
+    if (isObjectUrl && activeUrl) {
+      URL.revokeObjectURL(activeUrl);
     }
-    activeImageSourceUrl = null;
+    activeUrl = null;
     isObjectUrl = false;
     fileInput.value = "";
     previewImg.src = "";
@@ -85,7 +218,7 @@
         showError("Invalid file type. Please upload an image file (JPG, PNG, or WEBP).");
         return;
       }
-      setPreviewFromUrl(URL.createObjectURL(file), true);
+      setPreview(URL.createObjectURL(file), file.name, true);
     }
   });
 
@@ -96,7 +229,7 @@
         showError("Invalid file type. Please upload an image file (JPG, PNG, or WEBP).");
         return;
       }
-      setPreviewFromUrl(URL.createObjectURL(file), true);
+      setPreview(URL.createObjectURL(file), file.name, true);
     }
   });
 
@@ -105,23 +238,15 @@
   document.querySelectorAll(".sample-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const src = btn.getAttribute("data-src");
-      setPreviewFromUrl(src, false);
-      runClientSideAnalysis();
+      const name = btn.getAttribute("data-name") || "sample_tongue.jpg";
+      setPreview(src, name, false);
+      runScreening();
     });
   });
 
-  function jetColor(t) {
-    const v = Math.max(0, Math.min(1, t));
-    const r = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * v - 3)));
-    const g = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * v - 2)));
-    const b = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * v - 1)));
-    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
-  }
-
-  /**
-   * Client-side tongue image sanity validator (no OCR or external API):
-   * Rejects non-tongue images (documents, screenshots, charts, landscapes, grayscale, flat solids).
-   */
+  // -----------------------------
+  // Client-Side Tongue Gate + Dehydration Analysis
+  // -----------------------------
   function validateTongueImage(px, sw, sh) {
     if (sw < 48 || sh < 48) {
       return "Image resolution is too low (minimum 48x48 pixels required).";
@@ -150,7 +275,6 @@
         const g = px[p + 1];
         const b = px[p + 2];
 
-        // Full-frame pink/red/magenta mucosa indicator
         if (r - b >= 10 && r - g >= 6 && r >= 60) {
           pinkFull++;
         }
@@ -162,7 +286,6 @@
             sumR += r; sumG += g; sumB += b;
             sumSqR += r * r; sumSqG += g * g; sumSqB += b * b;
 
-            // Oral mucosa / pink / magenta / warm coated tongue range
             const isMucosal = (r >= g + 4 && r >= b - 18 && r >= 45) || (r - b >= 6 && r - g >= 4 && r >= 55);
             if (isMucosal) mucosalRoi++;
 
@@ -210,35 +333,31 @@
     return null;
   }
 
-  function processTongueImage(imgEl) {
+  function analyzeImageElement(imgEl) {
     const t0 = performance.now();
     const N = IMG_SIZE;
-
-    const ctxOrig = canvasOrig.getContext("2d", { willReadFrequently: true });
     const sw = imgEl.naturalWidth || imgEl.width;
     const sh = imgEl.naturalHeight || imgEl.height;
     const side = Math.min(sw, sh);
     const sx = Math.floor((sw - side) / 2);
     const sy = Math.floor((sh - side) / 2);
 
-    ctxOrig.fillStyle = "#121212";
-    ctxOrig.fillRect(0, 0, N, N);
-    ctxOrig.drawImage(imgEl, sx, sy, side, side, 0, 0, N, N);
+    const ctx = offscreenCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#121212";
+    ctx.fillRect(0, 0, N, N);
+    ctx.drawImage(imgEl, sx, sy, side, side, 0, 0, N, N);
+    const px = ctx.getImageData(0, 0, N, N).data;
 
-    const origData = ctxOrig.getImageData(0, 0, N, N);
-    const px = origData.data;
-
-    // Validate before processing
-    const validationError = validateTongueImage(px, sw, sh);
-    if (validationError) {
-      return { error: validationError };
+    const valError = validateTongueImage(px, sw, sh);
+    if (valError) {
+      return { error: valError, sw, sh };
     }
 
     const gray = new Float32Array(N * N);
     const y0 = Math.floor(N * 0.15), y1 = Math.floor(N * 0.85);
     const x0 = Math.floor(N * 0.15), x1 = Math.floor(N * 0.85);
-
     let sumL = 0, roiCount = 0, glossCount = 0;
+
     for (let y = 0; y < N; y++) {
       for (let x = 0; x < N; x++) {
         const idx = y * N + x;
@@ -246,7 +365,6 @@
         const r = px[p], g = px[p + 1], b = px[p + 2];
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
         gray[idx] = lum;
-
         if (y >= y0 && y < y1 && x >= x0 && x < x1) {
           sumL += lum * (100 / 255);
           const maxC = Math.max(r, g, b);
@@ -258,16 +376,10 @@
       }
     }
 
-    const edgeMag = new Float32Array(N * N);
     let fissureEdges = 0;
     let lapSum = 0, lapSqSum = 0;
-
-    const ctxEdges = canvasEdges.getContext("2d");
-    const edgeImg = ctxEdges.createImageData(N, N);
-    const epx = edgeImg.data;
-
-    for (let y = 1; y < N - 1; y++) {
-      for (let x = 1; x < N - 1; x++) {
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
         const i = y * N + x;
         const gx =
           -gray[i - N - 1] + gray[i - N + 1]
@@ -276,57 +388,14 @@
         const gy =
           -gray[i - N - 1] - 2 * gray[i - N] - gray[i - N + 1]
           + gray[i + N - 1] + 2 * gray[i + N] + gray[i + N + 1];
-
         const mag = Math.sqrt(gx * gx + gy * gy);
-        edgeMag[i] = mag;
+        if (mag > 68) fissureEdges++;
 
-        const intensity = Math.min(255, Math.round(mag * 1.15));
-        const p = i * 4;
-        epx[p] = intensity;
-        epx[p + 1] = intensity;
-        epx[p + 2] = intensity;
-        epx[p + 3] = 255;
-
-        if (y >= y0 && y < y1 && x >= x0 && x < x1) {
-          if (mag > 68) fissureEdges++;
-          const lap = gray[i - N] + gray[i + N] + gray[i - 1] + gray[i + 1] - 4 * gray[i];
-          lapSum += lap;
-          lapSqSum += lap * lap;
-        }
+        const lap = gray[i - N] + gray[i + N] + gray[i - 1] + gray[i + 1] - 4 * gray[i];
+        lapSum += lap;
+        lapSqSum += lap * lap;
       }
     }
-    ctxEdges.putImageData(edgeImg, 0, 0);
-
-    const blurRadius = 7;
-    const heat = new Float32Array(N * N);
-    let maxHeat = 1e-5;
-    for (let y = blurRadius; y < N - blurRadius; y++) {
-      for (let x = blurRadius; x < N - blurRadius; x++) {
-        let acc = 0;
-        for (let dy = -blurRadius; dy <= blurRadius; dy += 2) {
-          for (let dx = -blurRadius; dx <= blurRadius; dx += 2) {
-            acc += edgeMag[(y + dy) * N + (x + dx)];
-          }
-        }
-        const val = acc / 64;
-        heat[y * N + x] = val;
-        if (val > maxHeat) maxHeat = val;
-      }
-    }
-
-    const ctxHeat = canvasHeatmap.getContext("2d");
-    const heatImg = ctxHeat.createImageData(N, N);
-    const hpx = heatImg.data;
-    for (let i = 0; i < N * N; i++) {
-      const p = i * 4;
-      const t = Math.min(1, heat[i] / (maxHeat * 0.85));
-      const [jr, jg, jb] = jetColor(t);
-      hpx[p] = Math.round(px[p] * 0.60 + jr * 0.40);
-      hpx[p + 1] = Math.round(px[p + 1] * 0.60 + jg * 0.40);
-      hpx[p + 2] = Math.round(px[p + 2] * 0.60 + jb * 0.40);
-      hpx[p + 3] = 255;
-    }
-    ctxHeat.putImageData(heatImg, 0, 0);
 
     const fissureDensityPct = (fissureEdges / Math.max(roiCount, 1)) * 100;
     const meanL = sumL / Math.max(roiCount, 1);
@@ -344,45 +413,33 @@
 
     let levelName = "Low / Well Hydrated";
     let badgeText = "Low Risk";
-    let badgeClass = "tag-active";
-    let barColor = "#15803d";
+    let badgeClass = "chip-mint";
+    let barColor = "#0f6b5e";
     let note = "Smooth tongue surface texture with minimal fissuring and normal moisture cues.";
 
     if (dehyPct >= 70) {
       levelName = "High Dehydration";
       badgeText = "Elevated";
-      badgeClass = "tag-danger";
+      badgeClass = "chip-red";
       barColor = "#b91c1c";
       note = "Pronounced lingual fissuring, elevated edge density, and dry surface texture observed.";
     } else if (dehyPct >= 50) {
       levelName = "Moderate Dehydration";
       badgeText = "Moderate";
-      badgeClass = "tag-pending";
+      badgeClass = "chip-amber";
       barColor = "#b45309";
       note = "Noticeable surface grooves and reduced moisture sheen suggestive of moderate dehydration.";
     } else if (dehyPct >= 34) {
       levelName = "Mild Dehydration Signs";
       badgeText = "Mild";
-      badgeClass = "tag-pending";
+      badgeClass = "chip-amber";
       barColor = "#b45309";
       note = "Slight surface texture variation observed; mild hydration deficit may be present.";
     }
 
-    const cues = [
-      fissureDensityPct >= 10
-        ? "Elevated fissure / crack edge density"
-        : fissureDensityPct >= 5
-        ? "Moderate surface groove pattern"
-        : "Low surface fissure density",
-      glossPct >= 2.5
-        ? "Visible moisture sheen highlights"
-        : "Matte surface appearance (low gloss)",
-      meanL >= 62
-        ? "Bright surface coating reflectance"
-        : "Balanced tongue body lightness",
-    ];
-
     return {
+      sw,
+      sh,
       dehyPct,
       hydrationPct: Math.round((100 - dehyPct) * 10) / 10,
       levelName,
@@ -395,71 +452,82 @@
       drynessIndex: Math.round(drynessIndex * 10) / 10,
       meanL: Math.round(meanL * 10) / 10,
       lapVar: Math.round(lapVar * 10) / 10,
-      cues,
     };
   }
 
-  function runClientSideAnalysis() {
-    if (!activeImageSourceUrl) return;
+  function runScreening() {
+    if (!activeUrl) return;
     analyzeBtn.disabled = true;
-    analyzeBtn.textContent = "Analyzing...";
+    analyzeBtn.textContent = "Checking image...";
     clearError();
 
     const img = new Image();
     img.onload = () => {
       try {
-        const res = processTongueImage(img);
+        const res = analyzeImageElement(img);
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
         if (res.error) {
-          resultsSection.classList.add("hidden");
+          resultsWrap.classList.add("hidden");
           showError(res.error);
+          recordHistoryEntry({
+            time: nowStr,
+            name: activeName,
+            passed: false,
+            dims: `${res.sw} x ${res.sh}`,
+            dehydrationSummary: "Rejected by quality gate",
+          });
           return;
         }
 
-        resultsSection.classList.remove("hidden");
-        document.getElementById("latency-badge").textContent = `Processed locally in ${res.latencyMs} ms`;
-        document.getElementById("dehy-label").textContent = res.levelName;
+        resultsWrap.classList.remove("hidden");
+        document.getElementById("res-latency").textContent = `Processed locally in ${res.latencyMs} ms`;
+        document.getElementById("res-dehy-level").textContent = res.levelName;
 
-        const tier = document.getElementById("dehy-tier");
-        tier.textContent = res.badgeText;
-        tier.className = `status-tag ${res.badgeClass}`;
+        const badge = document.getElementById("res-dehy-badge");
+        badge.textContent = res.badgeText;
+        badge.className = `chip ${res.badgeClass}`;
 
-        document.getElementById("dehy-pct").textContent = `${res.dehyPct.toFixed(1)}%`;
-        const bar = document.getElementById("dehy-bar");
+        document.getElementById("res-dehy-pct").textContent = `${res.dehyPct.toFixed(1)}%`;
+        const bar = document.getElementById("res-dehy-bar");
         bar.style.width = `${res.dehyPct}%`;
         bar.style.background = res.barColor;
 
-        document.getElementById("dehy-level-name").textContent = res.levelName;
-        document.getElementById("dehy-hydration-pct").textContent = `${res.hydrationPct.toFixed(1)}%`;
-        document.getElementById("dehy-note").textContent = res.note;
+        document.getElementById("res-hydration-pct").textContent = `${res.hydrationPct.toFixed(1)}%`;
+        document.getElementById("res-fissure").textContent = `${res.fissureDensityPct}%`;
+        document.getElementById("res-dryness").textContent = `${res.drynessIndex} / 100`;
+        document.getElementById("res-lightness").textContent = `${res.meanL} / 100`;
+        document.getElementById("res-sharpness").textContent = `${res.lapVar}`;
+        document.getElementById("res-dehy-note").textContent = res.note;
 
-        document.getElementById("bio-fissure").textContent = `${res.fissureDensityPct}%`;
-        document.getElementById("bio-dryness").textContent = `${res.drynessIndex} / 100`;
-        document.getElementById("bio-lightness").textContent = `${res.meanL} / 100`;
-        document.getElementById("bio-sharpness").textContent = `${res.lapVar}`;
+        document.getElementById("qg-dims").textContent = `${res.sw} x ${res.sh} px`;
+        document.getElementById("qg-bright").textContent = `${res.meanL} / 100`;
+        document.getElementById("qg-sharp").textContent = `${res.lapVar}`;
 
-        const cuesList = document.getElementById("bio-cues");
-        cuesList.innerHTML = "";
-        res.cues.forEach((c) => {
-          const li = document.createElement("li");
-          li.textContent = c;
-          cuesList.appendChild(li);
+        recordHistoryEntry({
+          time: nowStr,
+          name: activeName,
+          passed: true,
+          dims: `${res.sw} x ${res.sh}`,
+          dehydrationSummary: `${res.levelName} (${res.dehyPct.toFixed(1)}%)`,
         });
 
-        resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        resultsWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (err) {
-        showError("Unable to process this image: " + (err?.message || err));
+        showError("Unable to read image pixels: " + (err?.message || err));
       } finally {
         analyzeBtn.disabled = false;
-        analyzeBtn.textContent = "Analyze Tongue Image";
+        analyzeBtn.textContent = "Run quality gate & dehydration check";
       }
     };
     img.onerror = () => {
       analyzeBtn.disabled = false;
-      analyzeBtn.textContent = "Analyze Tongue Image";
-      showError("Failed to read the selected file. Please choose a valid JPG, PNG, or WEBP image.");
+      analyzeBtn.textContent = "Run quality gate & dehydration check";
+      showError("Failed to load the selected file. Please choose a valid JPG, PNG, or WEBP image.");
     };
-    img.src = activeImageSourceUrl;
+    img.src = activeUrl;
   }
 
-  analyzeBtn.addEventListener("click", runClientSideAnalysis);
+  analyzeBtn.addEventListener("click", runScreening);
+  renderDashboardAndHistory();
 })();

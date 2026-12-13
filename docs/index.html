@@ -3,300 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TongueScan AI (Phase 1) — Dehydration &amp; Fissure Screening</title>
+  <title>TongueScan — Dehydration Screening Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="top-nav">
-    <div class="container nav-inner">
+  <header class="site-header">
+    <div class="container header-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🩺</div>
+        <div class="brand-mark" aria-hidden="true">TS</div>
         <div>
-          <h1>TongueScan AI <span class="phase-tag">Phase 1 · 50% Milestone</span></h1>
-          <p class="subtitle">Static Client-Side Prototype · Dehydration (Fissure) Active · Diabetes Under Development</p>
+          <h1>TongueScan</h1>
+          <p class="subtitle">Tongue Image Screening Prototype &middot; Dehydration Analysis</p>
         </div>
       </div>
-      <div class="nav-badges">
-        <span class="pill pill-active">Dehydration Model: Active</span>
-        <span class="pill pill-dev">Diabetes Model: Under Dev</span>
-        <a href="#project-info" class="nav-link">Project Info</a>
-      </div>
+      <nav class="header-meta" aria-label="Module status">
+        <span class="status-tag tag-active">Dehydration: Active</span>
+        <span class="status-tag tag-pending">Diabetes: Under Development</span>
+        <a href="#project-info" class="nav-link">Project Details</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Milestone Banner -->
-    <div class="milestone-banner">
-      <div class="milestone-text">
-        <strong>Project Progress — Half-Done Presentation Build (Phase 1 of 2):</strong>
-        Module 1 (<em>Lingual Fissure &amp; Dehydration Screening</em>) is functional in-browser with real-time Canvas image processing.
-        Module 2 (<em>Type 2 Diabetes Mellitus Screening</em>) is currently under active development for the final phase.
-      </div>
-      <div class="progress-track" aria-label="Project completion 50 percent">
-        <div class="progress-fill" style="width: 50%"></div>
-        <span>50% Complete</span>
-      </div>
+    <div class="notice-bar">
+      <strong>Prototype Status:</strong> The Dehydration (lingual fissure) screening workflow is active and runs locally in your browser.
+      The Type 2 Diabetes screening module is currently under development and will be integrated in the next release.
     </div>
 
-    <!-- SECTION 1: UPLOAD & ANALYZE -->
-    <section id="upload-section" class="card hero-card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Step 1 · Client-Side Tongue Image Screening (Zero Backend)</span>
-          <h2>Upload a Tongue Image</h2>
-          <p class="muted">
-            Upload any tongue photograph (JPG, PNG, WEBP) to run instant browser-based preprocessing, Sobel fissure edge extraction,
-            and dehydration level estimation. All processing runs locally in your browser.
-          </p>
-        </div>
-      </div>
-
-      <div class="upload-grid">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload tongue image">
-          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
-          <div id="dropzone-empty" class="dropzone-empty">
-            <div class="upload-svg" aria-hidden="true">📷</div>
-            <p class="dz-title">Drag &amp; drop a tongue image here</p>
-            <p class="dz-sub">or <span class="link-accent">browse from your device</span> (runs 100% locally)</p>
-          </div>
-          <div id="dropzone-preview" class="dropzone-preview hidden">
-            <img id="preview-img" src="" alt="Uploaded tongue preview" />
-            <div id="scan-overlay" class="scan-overlay hidden">
-              <div class="scan-line"></div>
-              <span>Extracting Fissures &amp; Dehydration Cues...</span>
-            </div>
-            <button id="clear-btn" type="button" class="btn-clear" title="Clear image">✕ Clear</button>
-          </div>
-        </div>
-
-        <div class="controls-pane">
-          <div class="info-box">
-            <h3>Current Phase 1 Processing Pipeline</h3>
-            <ul>
-              <li><strong>1. ROI Standardization:</strong> Center-cropped 224×224 normalization isolating the tongue surface.</li>
-              <li><strong>2. Sobel Fissure Detection:</strong> Gradient edge extraction detecting lingual cracks and dryness grooves.</li>
-              <li><strong>3. Dehydration Scoring:</strong> Computes dehydration level from fissure density, texture roughness &amp; matte dryness.</li>
-              <li><strong>4. Diabetes Module:</strong> Locked under development for Phase 2 integration.</li>
-            </ul>
-          </div>
-
-          <button id="analyze-btn" type="button" class="btn-primary" disabled>
-            <span id="analyze-btn-text">Analyze Tongue Dehydration</span>
-          </button>
-          <p id="status-msg" class="status-msg" role="status"></p>
-
-          <div class="samples-wrap">
-            <div class="samples-header">
-              <span>Or test instantly with a sample tongue image:</span>
-            </div>
-            <div class="samples-strip">
-              <button type="button" class="sample-thumb" data-src="./samples/dehydration_pos_1.jpg" data-label="Fissured / Dehydrated 1">
-                <img src="./samples/dehydration_pos_1.jpg" alt="Dehydrated tongue sample 1" />
-                <span>Dehydrated 1</span>
-              </button>
-              <button type="button" class="sample-thumb" data-src="./samples/dehydration_pos_2.jpg" data-label="Fissured / Dehydrated 2">
-                <img src="./samples/dehydration_pos_2.jpg" alt="Dehydrated tongue sample 2" />
-                <span>Dehydrated 2</span>
-              </button>
-              <button type="button" class="sample-thumb" data-src="./samples/dehydration_neg_1.jpg" data-label="Hydrated / Normal 1">
-                <img src="./samples/dehydration_neg_1.jpg" alt="Hydrated tongue sample 1" />
-                <span>Hydrated 1</span>
-              </button>
-              <button type="button" class="sample-thumb" data-src="./samples/dehydration_neg_2.jpg" data-label="Hydrated / Normal 2">
-                <img src="./samples/dehydration_neg_2.jpg" alt="Hydrated tongue sample 2" />
-                <span>Hydrated 2</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: RESULTS & IMAGE PROCESSING + DIABETES UNDER DEVELOPMENT -->
-    <section id="results-section" class="results-section hidden">
-      <div class="results-header">
-        <div>
-          <span class="eyebrow">Step 2 · Live Client-Side Screening Output</span>
-          <h2>Dehydration Result &amp; Image Processing</h2>
-        </div>
-        <div class="latency-badge" id="latency-badge">Client-Side · — ms</div>
-      </div>
-
-      <div class="prediction-cards">
-        <!-- Working Dehydration / Fissure Card -->
-        <article id="dehydration-card" class="pred-card">
-          <div class="pred-card-top">
-            <div>
-              <span class="model-tag">Model 1 · Dehydration / Fissure Analysis (Active)</span>
-              <h3 id="dehy-label">—</h3>
-            </div>
-            <span id="dehy-tier" class="risk-badge">—</span>
-          </div>
-          <div class="gauge-row">
-            <div class="gauge-circle">
-              <svg viewBox="0 0 120 120">
-                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
-                <circle id="dehy-arc" class="gauge-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
-              </svg>
-              <div class="gauge-val" id="dehy-pct">0%</div>
-            </div>
-            <div class="gauge-meta">
-              <div class="meta-row"><span>Estimated Dehydration Level</span><strong id="dehy-level-name">—</strong></div>
-              <div class="meta-row"><span>Hydration Balance</span><strong id="dehy-hydration-pct">—</strong></div>
-              <div class="meta-row"><span>Engine Mode</span><strong>Static Client-Side CV Prototype</strong></div>
-              <p id="dehy-note" class="pred-note"></p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Under Development Diabetes Card -->
-        <article class="pred-card dev-card">
-          <div class="pred-card-top">
-            <div>
-              <span class="model-tag">Model 2 · Type 2 Diabetes Detection</span>
-              <h3>Module Under Development</h3>
-            </div>
-            <span class="risk-badge risk-dev">Phase 2 · Pending</span>
-          </div>
-          <div class="gauge-row">
-            <div class="gauge-circle dev-gauge">
-              <svg viewBox="0 0 120 120">
-                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
-                <circle class="gauge-fill-dev" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="157.08"></circle>
-              </svg>
-              <div class="gauge-val dev-val">WIP</div>
-            </div>
-            <div class="gauge-meta">
-              <div class="meta-row"><span>Status</span><strong class="amber-text">Under Development</strong></div>
-              <div class="meta-row"><span>Dataset Preparation</span><strong>Complete (Phase 1)</strong></div>
-              <div class="meta-row"><span>Model Integration</span><strong>Scheduled for Phase 2</strong></div>
-              <p class="pred-note">
-                Type 2 Diabetes screening (tongue chromaticity, coating thickness &amp; deep classification) is currently being finalized
-                and will be enabled in the full Phase 2 release.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Real Client-Side Image Processing Visuals -->
-      <div class="card explain-card">
-        <h3>Client-Side Image Processing &amp; Fissure Feature Extraction</h3>
-        <div class="explain-grid">
-          <figure class="cam-box">
-            <canvas id="canvas-orig" width="224" height="224"></canvas>
-            <figcaption>1. Standardized ROI Crop (224×224)</figcaption>
-          </figure>
-          <figure class="cam-box">
-            <canvas id="canvas-edges" width="224" height="224"></canvas>
-            <figcaption>2. Sobel Fissure &amp; Crack Edge Map</figcaption>
-          </figure>
-          <figure class="cam-box">
-            <canvas id="canvas-heatmap" width="224" height="224"></canvas>
-            <figcaption>3. Dryness &amp; Fissure Attention Overlay</figcaption>
-          </figure>
-          <div class="biomarkers-box">
-            <h4>Extracted Tongue Biomarkers</h4>
-            <div class="bio-metric">
-              <span>Fissure / Crack Edge Density</span>
-              <strong id="bio-fissure">—</strong>
-            </div>
-            <div class="bio-metric">
-              <span>Surface Dryness Index</span>
-              <strong id="bio-dryness">—</strong>
-            </div>
-            <div class="bio-metric">
-              <span>Coating Lightness (L*)</span>
-              <strong id="bio-lightness">—</strong>
-            </div>
-            <div class="bio-metric">
-              <span>Texture Roughness (Laplacian)</span>
-              <strong id="bio-sharpness">—</strong>
-            </div>
-            <ul id="bio-cues" class="bio-cues"></ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="disclaimer-box">
-        <strong>Prototype &amp; Research Disclaimer:</strong> This static web interface demonstrates the Phase 1 (50% milestone)
-        client-side lingual fissure &amp; dehydration pipeline for academic presentation only. It is <strong>not</strong> a medical diagnostic tool.
-      </div>
-    </section>
-
-    <!-- SECTION 3: PROJECT INFORMATION (HALF-DONE PRESENTATION) -->
-    <section id="project-info" class="project-section">
-      <div class="section-banner">
-        <span class="eyebrow">Half-Done Project Presentation · Architecture &amp; Progress</span>
-        <h2>About Our Project</h2>
+    <!-- SECTION 1: UPLOAD & DETECT -->
+    <section id="upload-section" class="panel">
+      <div class="panel-header">
+        <h2>Upload Tongue Image</h2>
         <p class="muted">
-          Automated non-invasive health screening from tongue photography — combining lingual fissure analysis for Dehydration
-          and metabolic morphology modeling for Type 2 Diabetes Mellitus.
+          Select a clear, well-lit close-up photograph of a tongue (JPG, PNG, or WEBP). Non-tongue, grayscale, or screen-capture images are rejected automatically.
         </p>
       </div>
 
-      <div class="info-cards-grid">
-        <div class="card">
-          <h3>Development Roadmap (50% Complete)</h3>
-          <div class="roadmap-list">
-            <div class="roadmap-item done">
-              <div class="rm-head"><span>Phase 1A · Dataset Collection &amp; Leakage-Free Curation</span><span class="badge-ok">Done</span></div>
-              <p>Collected 888 deduplicated tongue images for Dehydration/Fissure detection (Hugging Face <code>e1010101/tongue-images-384</code>) and 1,766 images across 490 subjects for Diabetes.</p>
-            </div>
-            <div class="roadmap-item done">
-              <div class="rm-head"><span>Phase 1B · Dehydration (Fissure) Model &amp; Static Prototype UI</span><span class="badge-ok">Done</span></div>
-              <p>Trained &amp; benchmarked 4 vision models on RTX 4050 GPU (up to 98.4% ROC-AUC) and built this zero-backend static UI with live Canvas Sobel fissure extraction.</p>
-            </div>
-            <div class="roadmap-item wip">
-              <div class="rm-head"><span>Phase 2A · Type 2 Diabetes Model Calibration &amp; Validation</span><span class="badge-wip">Under Development</span></div>
-              <p>Finalizing Type 2 Diabetes deep transfer learning integration, cross-source validation, and Grad-CAM explainability.</p>
-            </div>
-            <div class="roadmap-item wip">
-              <div class="rm-head"><span>Phase 2B · Full Dual-Model Deployment</span><span class="badge-wip">Planned</span></div>
-              <p>Connecting both calibrated models for unified real-time Diabetes + Dehydration screening in the final submission.</p>
-            </div>
+      <div class="upload-layout">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload tongue image">
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+          <div id="dropzone-empty" class="dropzone-empty">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <p class="dz-title">Drag and drop a tongue photograph here</p>
+            <p class="dz-sub">or <span class="link-text">browse files</span> from your device</p>
+          </div>
+          <div id="dropzone-preview" class="dropzone-preview hidden">
+            <img id="preview-img" src="" alt="Uploaded tongue preview" />
+            <button id="clear-btn" type="button" class="btn-clear">Clear</button>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Datasets &amp; Image Processing Design</h3>
-          <div class="dataset-list">
-            <div class="ds-item">
-              <div class="ds-item-top">
-                <span>Dehydration / Fissure Corpus (Active)</span>
-                <span>888 unique images</span>
-              </div>
-              <p>Source: Hugging Face <code>e1010101/tongue-images-384</code> (604 train / 189 val / 95 test after perceptual-hash deduplication). Labeled for lingual fissuring/cracking dryness cues.</p>
-            </div>
-            <div class="ds-item">
-              <div class="ds-item-top">
-                <span>Type 2 Diabetes Corpus (Prepared for Phase 2)</span>
-                <span>1,766 images · 490 subjects</span>
-              </div>
-              <p>Sources: Mendeley T2DM Tongue Dataset + GitHub <code>PuddingPotato/tongue-classification</code>, grouped strictly by subject ID to prevent data leakage.</p>
-            </div>
-            <div class="ds-item">
-              <div class="ds-item-top">
-                <span>Why This UI is Static (Zero Backend)</span>
-                <span>GitHub Pages Ready</span>
-              </div>
-              <p>Designed to run 100% in-browser using HTML5 Canvas pixel filters (ROI crop, Sobel edge extraction, Laplacian roughness, thermal fissure overlay) so anyone can test it directly via web link.</p>
+        <div class="upload-sidebar">
+          <div class="summary-box">
+            <h3>Processing Steps</h3>
+            <ol>
+              <li>Validate that the input image matches tongue photo characteristics.</li>
+              <li>Crop center region of interest (224 &times; 224 px).</li>
+              <li>Run Sobel fissure edge detection and surface roughness extraction.</li>
+              <li>Compute estimated dehydration level and visual feature overlay.</li>
+            </ol>
+          </div>
+
+          <button id="analyze-btn" type="button" class="btn-primary" disabled>Analyze Tongue Image</button>
+
+          <div id="error-box" class="alert-error hidden" role="alert"></div>
+
+          <div class="samples-block">
+            <p class="samples-label">Sample Test Images</p>
+            <div class="samples-grid">
+              <button type="button" class="sample-btn" data-src="./samples/dehydration_pos_1.jpg">
+                <img src="./samples/dehydration_pos_1.jpg" alt="Fissured tongue sample 1" />
+                <span>Sample 1 (Fissured)</span>
+              </button>
+              <button type="button" class="sample-btn" data-src="./samples/dehydration_pos_2.jpg">
+                <img src="./samples/dehydration_pos_2.jpg" alt="Fissured tongue sample 2" />
+                <span>Sample 2 (Fissured)</span>
+              </button>
+              <button type="button" class="sample-btn" data-src="./samples/dehydration_neg_1.jpg">
+                <img src="./samples/dehydration_neg_1.jpg" alt="Normal tongue sample 1" />
+                <span>Sample 3 (Normal)</span>
+              </button>
+              <button type="button" class="sample-btn" data-src="./samples/dehydration_neg_2.jpg">
+                <img src="./samples/dehydration_neg_2.jpg" alt="Normal tongue sample 2" />
+                <span>Sample 4 (Normal)</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Dehydration Benchmark Table -->
-      <div class="card table-card">
-        <h3>Phase 1 Offline Model Benchmarks — Dehydration / Fissure Identification (Test Set, n = 95)</h3>
-        <div class="table-scroll">
+    <!-- SECTION 2: RESULTS & IMAGE PROCESSING -->
+    <section id="results-section" class="results-wrap hidden">
+      <div class="section-title-row">
+        <h2>Screening Results</h2>
+        <span id="latency-badge" class="meta-chip">Processed locally</span>
+      </div>
+
+      <div class="results-grid">
+        <!-- Dehydration Result Card -->
+        <article id="dehydration-card" class="result-card">
+          <div class="result-card-head">
+            <div>
+              <span class="card-kicker">Dehydration &amp; Fissure Analysis</span>
+              <h3 id="dehy-label">&mdash;</h3>
+            </div>
+            <span id="dehy-tier" class="status-tag">&mdash;</span>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-labels">
+              <span>Estimated Dehydration Score</span>
+              <strong id="dehy-pct">0.0%</strong>
+            </div>
+            <div class="meter-track">
+              <div id="dehy-bar" class="meter-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <dl class="kv-list">
+            <div class="kv-row"><dt>Classification</dt><dd id="dehy-level-name">&mdash;</dd></div>
+            <div class="kv-row"><dt>Hydration Balance</dt><dd id="dehy-hydration-pct">&mdash;</dd></div>
+            <div class="kv-row"><dt>Execution Mode</dt><dd>Client-Side Image Processing</dd></div>
+          </dl>
+          <p id="dehy-note" class="card-note"></p>
+        </article>
+
+        <!-- Diabetes Under Development Card -->
+        <article class="result-card card-muted">
+          <div class="result-card-head">
+            <div>
+              <span class="card-kicker">Type 2 Diabetes Screening</span>
+              <h3>Under Development</h3>
+            </div>
+            <span class="status-tag tag-pending">Pending Integration</span>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-labels">
+              <span>Model Output</span>
+              <strong class="muted">Not Active Yet</strong>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill meter-pending" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <dl class="kv-list">
+            <div class="kv-row"><dt>Module Status</dt><dd>Under Development</dd></div>
+            <div class="kv-row"><dt>Dataset Preparation</dt><dd>Completed (490 subjects)</dd></div>
+            <div class="kv-row"><dt>Next Step</dt><dd>Model deployment &amp; UI integration</dd></div>
+          </dl>
+          <p class="card-note">
+            Type 2 Diabetes detection based on tongue chromaticity and coating thickness is scheduled for the next milestone.
+          </p>
+        </article>
+      </div>
+
+      <!-- Image Processing Outputs -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Image Processing &amp; Surface Measurements</h3>
+        </div>
+        <div class="processing-grid">
+          <figure class="figure-box">
+            <canvas id="canvas-orig" width="224" height="224"></canvas>
+            <figcaption>1. Standardized Crop (224 &times; 224)</figcaption>
+          </figure>
+          <figure class="figure-box">
+            <canvas id="canvas-edges" width="224" height="224"></canvas>
+            <figcaption>2. Sobel Fissure Edge Map</figcaption>
+          </figure>
+          <figure class="figure-box">
+            <canvas id="canvas-heatmap" width="224" height="224"></canvas>
+            <figcaption>3. Fissure Density Overlay</figcaption>
+          </figure>
+          <div class="metrics-box">
+            <h4>Measured Surface Metrics</h4>
+            <dl class="kv-list">
+              <div class="kv-row"><dt>Fissure Edge Density</dt><dd id="bio-fissure">&mdash;</dd></div>
+              <div class="kv-row"><dt>Surface Dryness Index</dt><dd id="bio-dryness">&mdash;</dd></div>
+              <div class="kv-row"><dt>Surface Lightness (L*)</dt><dd id="bio-lightness">&mdash;</dd></div>
+              <div class="kv-row"><dt>Texture Roughness</dt><dd id="bio-sharpness">&mdash;</dd></div>
+            </dl>
+            <ul id="bio-cues" class="cue-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> This prototype is intended strictly for academic demonstration and research. It does not provide a clinical or medical diagnosis.
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECT INFORMATION -->
+    <section id="project-info" class="project-section">
+      <div class="section-title-row">
+        <h2>Project Information</h2>
+      </div>
+
+      <div class="info-two-col">
+        <div class="panel">
+          <h3>Current Scope &amp; Development Roadmap</h3>
+          <div class="roadmap">
+            <div class="rm-item">
+              <div class="rm-top"><strong>Dataset Collection &amp; Cleaning</strong><span class="status-tag tag-active">Done</span></div>
+              <p>Collected 888 unique tongue images for dehydration/fissure detection and 1,766 images across 490 subjects for diabetes, with perceptual-hash duplicate removal.</p>
+            </div>
+            <div class="rm-item">
+              <div class="rm-top"><strong>Dehydration Model &amp; Browser UI</strong><span class="status-tag tag-active">Done</span></div>
+              <p>Trained and evaluated four vision architectures on held-out test data and deployed a static client-side screening interface with input validation.</p>
+            </div>
+            <div class="rm-item">
+              <div class="rm-top"><strong>Type 2 Diabetes Integration</strong><span class="status-tag tag-pending">In Progress</span></div>
+              <p>Finalizing diabetes screening integration, calibration, and region-level visual attribution for the completed system.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Datasets &amp; Architecture Notes</h3>
+          <dl class="kv-list">
+            <div class="kv-row"><dt>Dehydration Corpus</dt><dd>Hugging Face <code>e1010101/tongue-images-384</code> (888 unique images: 604 train / 189 val / 95 test)</dd></div>
+            <div class="kv-row"><dt>Diabetes Corpus</dt><dd>Mendeley T2DM + GitHub <code>PuddingPotato/tongue-classification</code> (1,766 images, 490 subjects)</dd></div>
+            <div class="kv-row"><dt>Input Validation</dt><dd>Client-side mucosal color, grayscale, and flat-region checks reject non-tongue uploads</dd></div>
+            <div class="kv-row"><dt>Privacy</dt><dd>All image processing runs inside the browser; uploaded photos are never transmitted externally</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Dehydration Model Evaluation Benchmarks (Held-Out Test Set, n = 95)</h3>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Model Architecture</th>
+                <th>Model</th>
                 <th>Threshold</th>
                 <th>Test Accuracy (95% CI)</th>
                 <th>Macro-F1 (95% CI)</th>
@@ -308,41 +257,41 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Handcrafted Features + LogReg</strong></td>
+                <td>Handcrafted Features + LogReg</td>
                 <td>50.0%</td>
-                <td>66.3% (56.8–74.8%)</td>
-                <td>66.0% (56.5–74.7%)</td>
-                <td>66.8% (55.5–77.5%)</td>
+                <td>66.3% (56.8&ndash;74.8%)</td>
+                <td>66.0% (56.5&ndash;74.7%)</td>
+                <td>66.8% (55.5&ndash;77.5%)</td>
                 <td>57.0%</td>
                 <td>61.4%</td>
                 <td>70.6%</td>
               </tr>
               <tr>
-                <td><strong>DenseNet-121</strong></td>
+                <td>DenseNet-121</td>
                 <td>43.0%</td>
-                <td>94.7% (89.5–98.9%)</td>
-                <td>94.7% (89.5–98.9%)</td>
-                <td>98.4% (95.5–100.0%)</td>
+                <td>94.7% (89.5&ndash;98.9%)</td>
+                <td>94.7% (89.5&ndash;98.9%)</td>
+                <td>98.4% (95.5&ndash;100.0%)</td>
                 <td>97.6%</td>
                 <td>95.5%</td>
                 <td>94.1%</td>
               </tr>
-              <tr class="winner-row">
-                <td><strong>ConvNeXt-Tiny</strong><span class="winner-tag">Best Val</span></td>
+              <tr class="row-highlight">
+                <td><strong>ConvNeXt-Tiny</strong> (Selected on Val)</td>
                 <td>78.0%</td>
-                <td>91.6% (85.3–96.8%)</td>
-                <td>91.4% (85.2–96.8%)</td>
-                <td>98.4% (96.1–99.9%)</td>
+                <td>91.6% (85.3&ndash;96.8%)</td>
+                <td>91.4% (85.2&ndash;96.8%)</td>
+                <td>98.4% (96.1&ndash;99.9%)</td>
                 <td>98.4%</td>
                 <td>84.1%</td>
                 <td>98.0%</td>
               </tr>
               <tr>
-                <td><strong>EfficientNetV2-S</strong></td>
+                <td>EfficientNetV2-S</td>
                 <td>30.0%</td>
-                <td>95.8% (91.6–98.9%)</td>
-                <td>95.8% (91.5–98.9%)</td>
-                <td>97.4% (94.0–99.8%)</td>
+                <td>95.8% (91.6&ndash;98.9%)</td>
+                <td>95.8% (91.5&ndash;98.9%)</td>
+                <td>97.4% (94.0&ndash;99.8%)</td>
                 <td>96.5%</td>
                 <td>97.7%</td>
                 <td>94.1%</td>
@@ -352,27 +301,27 @@
         </div>
       </div>
 
-      <!-- Dehydration Evaluation Plots -->
-      <div class="card">
-        <h3>Phase 1 Dehydration Model Evaluation Plots</h3>
-        <p class="muted small">Generated from the untouched held-out Dehydration test set (n = 95).</p>
-        <div class="plots-gallery">
-          <div class="plot-card">
-            <h4>Dehydration Model — Confusion Matrix</h4>
-            <img src="./plots/dehydration_confusion_matrix.png" alt="Dehydration model confusion matrix" loading="lazy" />
-          </div>
-          <div class="plot-card">
-            <h4>Dehydration Model — ROC &amp; PR Curves</h4>
-            <img src="./plots/dehydration_roc_pr_curves.png" alt="Dehydration model ROC and PR curves" loading="lazy" />
-          </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Evaluation Charts (Held-Out Test Set)</h3>
+        </div>
+        <div class="charts-grid">
+          <figure class="chart-frame">
+            <figcaption>Confusion Matrix &mdash; ConvNeXt-Tiny</figcaption>
+            <img src="./plots/dehydration_confusion_matrix.png" alt="Dehydration confusion matrix" loading="lazy" />
+          </figure>
+          <figure class="chart-frame">
+            <figcaption>ROC &amp; Precision-Recall Curves</figcaption>
+            <img src="./plots/dehydration_roc_pr_curves.png" alt="Dehydration ROC and PR curves" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container">
-      <p>TongueScan AI · Half-Done Milestone Presentation (Phase 1 Static Prototype) · Client-Side Dehydration Screening + Diabetes Under Development</p>
+      <p>TongueScan &middot; Dehydration Screening Prototype &middot; Static Web Build</p>
     </div>
   </footer>
 
